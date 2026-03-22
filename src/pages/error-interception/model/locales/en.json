@@ -1,0 +1,12 @@
+{
+  "error-interception": {
+    "title": {
+      "header": "An error occurred!",
+      "subheader": "Please try again later!"
+    },
+    "seo": {
+      "title": "404",
+      "description": "Page not found, please try again later!"
+    }
+  }
+}

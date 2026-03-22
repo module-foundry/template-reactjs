@@ -1,9 +1,9 @@
 ---
-description: Mandatory final step: formatting
+description: Formatting when useful (not a mandatory assistant end step)
 alwaysApply: true
 ---
 
 # Workflow
 
-- **After changing code** (when you finish edits for the task) **always run** in the project root: `pnpm run format`. Treat this as a required last step before finishing your response.
-- Do not suggest that the user “run format” — run the command yourself in the terminal.
+- **`pnpm run format`** in the project root is useful before commits or when you want Prettier/style consistency on touched files. It is **not** required as a fixed last step of every assistant message.
+- Prefer running format yourself when you batch edits; do not treat “answer structure” or “always format after reply” as project policy.

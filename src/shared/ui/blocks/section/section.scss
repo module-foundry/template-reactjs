@@ -1,0 +1,10 @@
+.section {
+  width: 100dvw;
+  padding: 30px;
+  box-sizing: border-box;
+
+  &__wrapper {
+    margin: 0 auto;
+    max-width: 1400px;
+  }
+}

@@ -1,0 +1,110 @@
+---
+description: Naming for variables and functions (not components); React handlers; useCallback when justified
+alwaysApply: true
+---
+
+# Naming — variables and functions
+
+Applies **only** to **variables** and **functions**. Does **not** apply to React **components**, **class names**, or **file names** (those follow **`frontend.mdc`** / **`AGENTS.md`**).
+
+## General principle
+
+Names must describe intent without extra context.
+
+- **Variables** → what they **represent**
+- **Functions** → what they **do**
+
+## Variable naming
+
+1. **Meaningful, specific names** — avoid vague names like `data`, `value`, `item`, `obj`, `temp`, `stuff`. Prefer `userProfile`, `totalPrice`, `activeSession`, `retryCount`, `orderItems`.
+
+2. **Avoid unnecessary abbreviations** — prefer `user`, `config`, `response`, `users` over `usr`, `cfg`, `resp`, `arr`. **Allowed** common abbreviations: `id`, `url`, `api`, `html`, `css`, `dto`, `db`.
+
+3. **Arrays plural** — use `users`, `items`, `selectedProducts`, not `userList` / `itemArray` as the primary name.
+
+4. **Booleans — semantic prefixes** — `is` (state/condition), `has` (possession/presence), `can` (capability/permission), `should` (rule/recommendation), `was` (past), `will` (future). Examples: `isLoading`, `hasAccess`, `canEdit`, `shouldRetry`.
+
+5. **Do not use bare adjectives for booleans** — prefer `isVisible`, `isDisabled`, `isActive`, `isOpen` over `visible`, `disabled`, `active`, `open` (booleans should read like yes/no questions).
+
+6. **Boolean names must match meaning** — avoid `isUser` / `hasUser` / `isData` when unclear; prefer `isUserLoggedIn`, `hasUserPermission`, `isUserActive`.
+
+7. **Prefer positive booleans** — prefer `isVisible`, `isEnabled` over `isNotVisible` and double negation in conditions (`if (isVisible)` not `if (!isNotVisible)`).
+
+8. **Numbers describe what is measured** — e.g. `retryCount`, `itemCount`, `pageIndex`, `timeoutMs`, `durationSec`.
+
+9. **Reflect transformation** — e.g. `parsedDate`, `filteredUsers`, `sortedProducts`, `normalizedPhone`.
+
+10. **Avoid misleading names** — e.g. `userCount = users.length` not `users = users.length`; name async results clearly (e.g. `usersPromise` vs implying sync data).
+
+## Function naming
+
+Functions **start with a verb**. Pattern: **verb + target + qualifier**.
+
+Examples: `getUser`, `getUserById`, `fetchOrders`, `createOrder`, `updateProfile`, `deleteComment`, `validateEmail`, `formatPrice`, `parseJwtToken`, `calculateTotal`.
+
+### Verb families (guidance)
+
+| Intent | Verbs | Examples |
+| --- | --- | --- |
+| Retrieval | `get`, `fetch`, `find`, `load`, `read` | `getUserRole`, `fetchUserProfile`, `findOrderById`, `loadDashboardData`, `readConfigFile` |
+| Creation | `create`, `build`, `generate`, `compose` | `createInvoice`, `buildQueryParams`, `generateToken` |
+| Update | `update`, `set`, `change`, `toggle`, `reset`, `merge`, `patch` | `updateUserProfile`, `setAuthHeader`, `toggleSidebar`, `resetForm` |
+| Deletion | `delete`, `remove`, `clear`, `destroy` | `deleteComment`, `removeToken`, `clearCache` |
+| Checks (boolean) | `is`, `has`, `can`, `should` | `isEmailValid`, `hasPermission`, `canSubmitForm` |
+| Validation | `validate`, `check` | `validatePassword`, `checkQuota` |
+| Transformation | `format`, `parse`, `normalize`, `convert`, `transform`, `serialize`, `deserialize` | `formatCurrency`, `parseQuery`, `normalizePhone` |
+| Computation | `calculate`, `compute`, `count`, `estimate` | `calculateDiscount`, `countItems` |
+| Side effects / UI actions | `open`, `close`, `show`, `hide`, `enable`, `disable`, `send`, `save`, `submit`, `redirect`, `navigate` | `openModal`, `showTooltip`, `submitOrder`, `redirectToCheckout` |
+
+### Boolean vs action (critical)
+
+- **State (boolean)** → `is*` / `has*` / `can*` / etc.
+- **Action (function)** → verb: `disableButton`, `showModal`, `hideSidebar`
+
+Avoid ambiguous names like `visible()` or `disabled()`; use `isVisible` vs `showModal()` clearly.
+
+### Other function rules
+
+- **`handle*` only for event handlers** (see below); do not use vague verbs like `processData`, `manageUsers`, `doWork` when a specific verb fits.
+- **One function, one action** — if naming is hard, split the function.
+
+## React handler naming
+
+- **Inside the component** → **`handle*`** (internal event handlers).
+- **Props / public API** → **`on*`** (callbacks passed in).
+
+Good: `handleClick`, `handleSubmit`, `handleEmailChange`, `handleModalClose`; props `onClick`, `onSubmit`, `onChange`, `onClose`.
+
+Bad: using `onClick` as the name of an internal handler variable; exposing `handleClick` as a prop name.
+
+Name by **event or intent**: prefer `handleEmailChange` over generic `handleChange` / `handleInput` when scope allows; use intent names for domain flows (`handleLoginSubmit`, `handleOrderConfirm`). Include entity when it helps (`handleUserDelete`, `handleOrderSubmit`).
+
+Do not use **`handle*`** for pure business logic — use `validateUser`, `calculatePrice`, not `handleUserValidation`, `handlePriceCalculation`.
+
+## useCallback
+
+Default: **do not** use `useCallback`.
+
+Use **`useCallback`** when there is a **real** benefit:
+
+1. Callback passed to a child that is **`memo`**’d or depends on **referential equality**.
+2. Function is listed in a **dependency array** and stability matters.
+3. Recreating the function is **expensive** and it is used in a hot path.
+
+Do **not** use `useCallback` when the function is only used locally, is cheap, or nothing depends on reference identity — it adds complexity and overhead.
+
+Aligns with **`render-performance.mdc`** and **`frontend.mdc`**.
+
+## Final check
+
+- **Variable** — clear what it holds? Specific? Matches the data?
+- **Function** — clear action? Obvious side effects? Predictable return?
+- **Handlers** — internal `handle*`, props `on*`.
+- **useCallback** — needed for deps, memo children, or measured waste? If not, omit.
+
+## Short summary
+
+- Variables → meaning; functions → action.
+- Booleans → `is` / `has` / `can` / …; arrays plural; no vague `data` / `value`.
+- React: **`handle*`** internally, **`on*`** on props.
+- **`useCallback`** only when justified.

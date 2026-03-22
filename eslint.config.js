@@ -27,6 +27,19 @@ export default defineConfig([
   ...tseslint.configs.recommended,
 
   {
+    files: ["**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        {
+          prefer: "type-imports",
+          fixStyle: "inline-type-imports",
+        },
+      ],
+    },
+  },
+
+  {
     files: ["**/*.{js,jsx,ts,tsx}"],
     languageOptions: {
       ecmaVersion: "latest",
@@ -58,6 +71,7 @@ export default defineConfig([
       eqeqeq: ["error", "always"],
       "no-debugger": "error",
       "no-alert": "error",
+      "no-empty-pattern": "off",
 
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": "off",
@@ -97,7 +111,7 @@ export default defineConfig([
     files: ["**/*.{jsx,tsx}"],
     plugins: { "react-refresh": reactRefresh },
     rules: {
-      "react-refresh/only-export-components": "warn",
+      "react-refresh/only-export-components": ["warn", { extraHOCs: ["component"] }],
     },
   },
 

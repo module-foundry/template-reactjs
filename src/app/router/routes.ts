@@ -1,6 +1,5 @@
 import { createRoute } from "@tanstack/react-router";
-
-import { rootRoute } from ".";
+import { rootRoute } from "./root-route";
 
 import { Home } from "@/pages/home";
 

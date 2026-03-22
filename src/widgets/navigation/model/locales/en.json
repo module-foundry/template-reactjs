@@ -1,0 +1,16 @@
+{
+  "navigation": {
+    "header": {
+      "home": "Home"
+    },
+    "links": {
+      "the": "The",
+      "best": "best",
+      "react": "react",
+      "template": "template"
+    },
+    "footer": {
+      "note": "Best React.js Template"
+    }
+  }
+}

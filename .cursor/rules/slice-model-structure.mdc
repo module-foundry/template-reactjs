@@ -1,0 +1,75 @@
+---
+description: FSD slice layout — state prefers entities/features, shared/model for global; index re-exports
+globs: src/{app,pages,widgets,entities,features,shared}/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Slice layout (`pages`, `widgets`, `entities`, `features`)
+
+English folder name: **`schemas`** (plural) — all Valibot **`*.schema.ts`** files for that slice live under **`model/schemas/`**, not loose under **`model/`**.
+
+## Required shape
+
+```
+<slice>/
+  model/
+    schemas/
+      <stem>.schema.ts           # kebab stem matches ui/<stem>/<stem>.tsx (when the slice has ui)
+      <operation>.schema.ts      # optional — HTTP request/response contracts (see api-contracts.mdc)
+    locales/                 # optional — en.json, ru.json, … (i18n copy; see fsd-i18n.mdc)
+    constants.ts           # optional — slice constants (use .tsx only if JSX)
+    store.ts                 # optional — entities & features ONLY (see § State)
+  api/                     # optional — entities & features ONLY (see api-contracts.mdc)
+    requests/
+      <operation>.ts
+      index.ts               # required — export const requests = { … }
+    use-<operation>.ts       # TanStack Query hooks (default consumer API)
+```
+
+- **Do not** add **`model/index.ts`**. The slice **root** **`index.ts`** is the only barrel for the public model API.
+- **Multiple schema files**: keep them under **`model/schemas/`** with **kebab-case** names — UI props, HTTP contracts, etc. No extra folder under **`schemas/`** for API-only files.
+- **Constants**: **`model/constants.ts`** at the **`model/`** root (no **`model/constants/`** folder). Prefer **`.ts`**; use **`.tsx`** only when the module must contain JSX.
+- **Extra non-schema modules** at **`model/`** root: if the slice needs another constants- or store-like file, use **kebab-case** **`model/<purpose>.ts`** (e.g. **`model/cart-store.ts`**) — no nested folders under **`model/`** except **`schemas/`** and **`locales/`** (**`fsd-i18n.mdc`**).
+
+## Slice root `index.ts` re-exports
+
+**Section order** in **`index.ts`**: **`/* model */`**, optional **`/* api */`** (entities/features with **`api/`**), **`/* ui */`** — each separated by **one blank line**. **`/* ui */`** last so **`ui/`** can import the slice barrel (**`@/layer/slice`**) without tripping **circular** initialization (**`frontend.mdc`**).
+
+Under **`/* model */`**:
+
+1. Re-export from **`./model/schemas/*.schema.ts`** first, **alphabetically** by full path.
+2. Then re-export from **`./model/*.ts`** (files **directly** under **`model/`** only), **alphabetically** — typically **`constants.ts`** before **`store.ts`**, plus any optional **`model/<purpose>.ts`**. **Do not** place **`*.schema.ts`** files loose in **`model/`**; they belong in **`schemas/`**.
+
+Optional **`/* api */`** (after **`/* model */`**, **`entities/`** / **`features/`** slices with server calls **only**): re-export **`requests`** from **`./api/requests`**, then **`./api/use-<operation>.ts`** hooks, **alphabetically** by path. Same **relative-only** rules as **`frontend.mdc`** — no **`@/`** inside slice **`index.ts`**.
+
+## Imports inside the slice
+
+**`ui/`** and **`api/`** modules import schemas, types, constants, and slice-local hooks from the slice public barrel **`@/layer/<slice-folder>`** (the slice **`index.ts`**), not from **`model/schemas/…`** or deep relative paths like **`../../model/…`**. **`api/use-<operation>.ts`** imports **`requests`** from **`./requests`** (relative, same **`api/`** folder); everything else comes from the barrel. **`index.ts`** section order (**`model`** → **`api`** → **`ui`**) is what makes this safe — **`/* model */`** exports are evaluated before **`/* api */`**, so the circular reference resolves correctly with ES module live bindings. See **`api-contracts.mdc`** and **`frontend.mdc`**.
+
+## State — which layers may own it
+
+**Default priority**: put **domain** and **reusable** state in **`src/entities/`** or **`src/features/`** first. Use **`src/shared/model/`** only when the state is **genuinely cross-cutting** (theme, locale UI mode, app-wide layout prefs) or **technical** / **non-domain** in a way that does **not** belong to a single entity or feature — do **not** default to **`shared`** to avoid creating an entity/feature slice.
+
+**Domain and client stores** (**`model/store.ts`**, **`model/<purpose>-store.ts`**, Zustand/Jotai modules, slice-owned **Context** that holds business or session state) and **server / async state** (**`api/requests/`**, **`api/use-<operation>.ts`**, **TanStack Query** hooks for backend data) are allowed **only** in:
+
+- **`src/entities/`** — **preferred** for entity-bound model and data fetching tied to that entity.
+- **`src/features/`** — **preferred** for user flows and actions that compose entities.
+- **`src/shared/`** — **secondary**: **`src/shared/model/store.ts`** (and optional **`src/shared/model/constants.ts`**) for **global** client state that is **not** better placed in an **entity** / **feature** slice; plus **generic** helpers in **`shared/lib`**. **No** domain **`api/requests/`** here; **`shared/api`** stays the HTTP client instance only.
+
+**Not allowed** — do **not** add **`model/store.ts`**, **`api/`**, or **TanStack query/mutation modules** scoped to business data in:
+
+- **`src/app/`** — providers, router shell, styles, **`QueryClientProvider`**, etc. only.
+- **`src/widgets/`** — composition / presentation; data via **props** from **`pages/`** (or route loaders) that use **`@/entities/…`** / **`@/features/…`**.
+
+**`src/pages/`** — **no** **`model/store.ts`** and **no** **`api/`** for server calls. A page **composes** widgets and consumes **`useQuery`** / **`useMutation`** from **`@/entities/…`** or **`@/features/…`**. **Ephemeral UI-only** state (**`useState`** / **`useReducer`** in **`pages/.../ui/...`** for local layout, open panels, form step purely inside the page with **no** reusable domain store) is allowed — it is **not** a replacement for **`model/store`** or **`api/`**.
+
+- **Server / async** implementation: **`api-contracts.mdc`** (**entities** / **features** only). **`queryKey`** factories live next to those hooks or in **`model/constants.ts`** of the **same** entity/feature slice.
+- **Public API**: re-export store hooks and **non-internal** state from the **entity** / **feature** slice **`index.ts`** under **`/* model */`** / **`/* api */`**. **Inside** those slices, use **`@/entities/…`** or **`@/features/…`** per **`frontend.mdc`**.
+- **Cross-slice** coupling: **props**, **router params**, **query cache**, composition at **`pages/`** / **`widgets/`**. Do **not** park **entity- or feature-owned** state in **`shared/model`** **only** because it is easier — **prefer** the right **entity** / **feature** slice; **`shared`** is for **truly** global / cross-cutting cases (see **Default priority** above).
+- Imports **down** the FSD hierarchy only.
+
+## Global client store (`shared`)
+
+**When `shared`**: use **`src/shared/model/store.ts`** when the state is **app-wide** or **not** naturally owned by one **entity** / **feature** (theme, global UI config, etc.). If the state is **domain- or product-bound**, keep **entities** / **features** as the **first** choice. Optional **`src/shared/model/constants.ts`** for global static lists (theme options, etc.). **`src/shared/model/`** holds **only** these loose **`.ts`** / **`.tsx`** files — **no** **`shared/model/schemas/`** for domain entities. **Do not** add **`shared/model/index.ts`**; wire exports through an existing **`shared`** barrel (**`config/index.ts`**, **`lib/index.ts`**, etc.) so other layers import **`@/shared/…`** without deep paths.
+
+Aligns with **`fsd.mdc`**, **`component-structure.mdc`**, and **`api-contracts.mdc`**.

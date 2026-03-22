@@ -1,14 +1,29 @@
-@mixin respond($mode) {
-  @if $mode == "tablet" {
-    @media screen and (min-width: 768px) {
+@use "sass:map";
+
+$breakpoints: (
+  mobile-s: 320px,
+  mobile-m: 375px,
+  mobile-l: 425px,
+  tablet: 768px,
+  laptop: 1024px,
+  laptop-l: 1280px,
+  desktop: 1440px,
+  desktop-l: 1920px,
+);
+
+@mixin respond($bp, $alt: false) {
+  $breakpoint: map.get($breakpoints, $bp);
+
+  @if not $breakpoint {
+    @error "Unknown breakpoint: #{$bp}. Available: #{map.keys($breakpoints)}";
+  }
+
+  @if $alt {
+    @media (min-width: $breakpoint) {
       @content;
     }
-  } @else if $mode == "laptop" {
-    @media screen and (min-width: 1024px) {
-      @content;
-    }
-  } @else if $mode == "desktop" {
-    @media screen and (min-width: 1440px) {
+  } @else {
+    @media (max-width: ($breakpoint - 1px)) {
       @content;
     }
   }
@@ -16,14 +31,14 @@
 
 @mixin adaptive-container {
   width: 100%;
-  max-width: 1575px;
+  box-sizing: border-box;
+  max-width: 1375px;
   padding-left: 16px !important;
   padding-right: 16px !important;
-  box-sizing: border-box;
 
   @include respond("tablet") {
-    padding-left: 20px !important;
-    padding-right: 20px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
   }
 
   @include respond("laptop") {

@@ -1,0 +1,30 @@
+---
+description: Component body order, hooks vs UI, FSD placement, file size
+alwaysApply: true
+---
+
+# Component structure (inside the function)
+
+Keep components **small**, **readable**, and **mostly declarative**. Push non-trivial logic into **hooks** and **child components**; use **React Context** when it genuinely removes prop drilling or matches the domain (providers, theme, router-provided data, etc.) — do not avoid context on principle.
+
+**Order inside the component function** (after the **parameter list** — props stay destructured there per **`frontend.mdc`**):
+
+1. **Stateful primitives and refs** — **`useState`**, **`useReducer`**, **`useRef`**, and similar (including **`useImperativeHandle`** when used).
+2. **Derived data** — values that **depend** on step 1 (or props): plain **`const`** calculations, **`useMemo`**, **`useSyncExternalStore`** reads treated as derived state, etc.
+3. **Handlers** — event handlers and callbacks (**`useCallback`** when justified per **`frontend.mdc`** / **`render-performance.mdc`**).
+4. **Effects and subscriptions** — **`useEffect`**, **`useLayoutEffect`**, **`useInsertionEffect`**, cleanup subscriptions, etc.
+5. **Render branching** — **`if` / `switch` / ternaries** that choose **alternate UI** (loading, error, empty, permissions) via **early `return`** or a clear branch **before** the main tree.
+6. **Main return** — the primary **`return (` … `)`** JSX (happy path or single return).
+
+Imports stay at the **top of the file** (styles first where the blueprint says so — **`new-component.mdc`**). This section order applies to the **function body** only.
+
+## UI kit, FSD layers, hooks
+
+- **Shared UI**: import kit pieces from **`@/shared/ui`** using **named / destructured imports** (e.g. **`import { Section, Seo } from "@/shared/ui"`**). Prefer the **barrel** over long deep paths when the symbol is re-exported there.
+- **Split by meaning**: move reusable **entity** UI/model hooks into **`src/entities/<slice>/`**; user-facing **feature** flows into **`src/features/<slice>/`**; page-level composition stays **`pages/`**; cross-page blocks **`widgets/`** — follow **`fsd.mdc`** and **`frontend.mdc`**.
+- **Reusable hooks**: **generic** or cross-cutting hooks live under **`src/shared/lib`** (e.g. **`use-*.ts`** next to related utils or under **`shared/lib/hooks/`**), re-exported through **`@/shared/lib`** when they are part of the public API. **Feature- or entity-specific** hooks stay in their **slice**, not in **`shared`**.
+
+## Size
+
+- **Guideline**: aim for roughly **100–150 lines** in a single **component module** (including imports) as a comfortable upper norm — not a hard cap; some screens stay smaller or slightly larger when still clear.
+- **Decomposition trigger**: beyond **~300 lines** in one component file, **treat decomposition as mandatory** — extract hooks, presentational subcomponents, or move logic to **`features`** / **`entities`** / **`widgets`** per FSD.

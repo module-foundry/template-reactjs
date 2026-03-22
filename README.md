@@ -5,31 +5,44 @@ Starter template for React apps: FSD, TypeScript, Vite. Minimal dependencies, pr
 ## Stack
 
 - **React 19** + **TypeScript** (strict)
-- **Vite 7** + **SWC** — build and transpilation
-- **TanStack Router** — routing
-- **TanStack Query** — requests and cache
-- **Zustand** — state
-- **i18next** — i18n
-- **Valibot** — validation
+- **Vite 8** + **@vitejs/plugin-react** — dev server and build
+- **TanStack Router** (+ devtools in dev) — routing (`app/router`: `root-route`, `routes`, shared `NotFound` / `ErrorInterception` defaults)
+- **TanStack Query** — server state and cache
+- **Zustand** — client state (in dependencies; wire stores in slices when needed)
+- **i18next** + **react-i18next** — i18n (`app/providers/i18n-provider`, `useTranslation()` in UI)
+- **Valibot** — validation (env, component props, API shapes)
 - **Ky** — HTTP client
-- **SASS/SCSS** + **LightningCSS** — styles
+- **SASS/SCSS** + **LightningCSS** — styles (CSS pipeline)
 - **Jest** + **Testing Library** — tests
-- **ESLint** + **Prettier** + **Commitlint** + **Husky** — lint and commits
+- **ESLint** + **Stylelint** + **Steiger** (FSD) + **Prettier** + **Commitlint** + **Husky** — lint and commits
 - **Docker** + **NGINX** — deploy
 
 ## Structure (FSD)
 
 ```
 src/
-├── app/          # init, providers, router, global styles
-├── pages/        # pages
-├── widgets/      # widgets (composition of features and blocks)
-├── features/     # features
-├── entities/     # entities
-└── shared/       # UI, API, config, utils, styles
+├── app/
+│   ├── layouts/           # e.g. root-layout/ (+ co-located *.schema.ts)
+│   ├── providers/         # i18n-provider, query-client-provider, router-provider (kebab-case folders)
+│   ├── router/            # root-route, routes, router factory
+│   ├── locales/           # app-wide copy (en.json, ru.json, …)
+│   └── styles/            # global SCSS entry and tokens
+├── pages/                 # route screens (kebab-case slices: home, not-found, error-interception, …)
+├── widgets/               # cross-page blocks (e.g. navigation — header/footer)
+├── features/              # user-facing flows (empty stubs ready for slices)
+├── entities/              # domain pieces (empty stubs ready for slices)
+└── shared/                # UI kit, api, config (validated env), lib, assets/locales
 ```
 
-Imports only “down”: app → pages/widgets/features → entities → shared.
+Imports only “down”: app → pages → widgets → features → entities → shared.
+
+**Slices** under `pages/`, `widgets/`, `entities/`, and `features/` use **kebab-case** folder names. Each slice has **`model/`** (schemas, optional **`locales/`** for copy, optional constants/store). Typical layout: `ui/<slice>/<slice>.tsx`, `model/schemas/<slice>.schema.ts`, optional **`model/locales/en.json`** (and other languages), and optional `model/constants.ts` / `model/store.ts`. The slice root `index.ts` is the public API for that slice. In `app/` and `shared/ui`, schemas sit next to the `.tsx` file (no `model/` under `shared/ui`). **Domain HTTP + TanStack Query** for entities/features lives in slice **`api/`** when you add it — see **`AGENTS.md`** and **`.cursor/rules/api-contracts.mdc`**.
+
+### Internationalization (i18n)
+
+- **Slices** (**pages**, **widgets**, **features**, **entities**): put locale files in **`model/locales/`** (**`en.json`**, **`ru.json`**, …), next to **`model/schemas/`** — not a separate **`i18n/`** at the slice root.
+- **Shared** kit copy: **`shared/assets/locales/`**. **App**-wide defaults: **`app/locales/`**.
+- **`i18n-bootstrap.ts`** globs those paths (plus `app/*/model/locales` for any future `app` subfolders with `model`), **deep-merges** per language, registers under i18next’s default **`translation`** namespace. In UI: **`useTranslation()`** once, dot keys (**`t("navigation.header.home")`**, …). Prefer **kebab-case** top-level keys in each JSON file (**`navigation`**, **`home`**, …) — see **`AGENTS.md`** and **`.cursor/rules/fsd-i18n.mdc`**.
 
 ### Where to put code: layer questions
 
@@ -64,23 +77,28 @@ The app will open at the URL from the output.
 
 | Command | Description |
 |--------|-------------|
-| `pnpm run dev` | Dev server with HMR |
-| `pnpm run build` | Production build (runs check before) |
+| `pnpm run dev` | Dev server with HMR (`--host`) |
+| `pnpm run build` | Production build (runs `check` first via `prebuild`) |
 | `pnpm run build:compress` | Build + gzip/brotli for static assets |
 | `pnpm run build:analyze` | Build + bundle size report |
-| `pnpm run serve` | Serve production build locally |
-| `pnpm run check` | Type check + lint + tests |
-| `pnpm run test` | Run tests |
-| `pnpm run lint` | ESLint (with autofix) |
-| `pnpm run format` | Prettier for code and styles |
+| `pnpm run serve` | Preview production build locally |
+| `pnpm run check` | Typecheck + `lint` + tests |
+| `pnpm run test` | Jest |
+| `pnpm run lint` | ESLint + Stylelint + Steiger (FSD) |
+| `pnpm run lint:eslint` | ESLint only (with autofix) |
+| `pnpm run lint:styles` | Stylelint for `css` / `sass` / `scss` |
+| `pnpm run lint:fsd` | Steiger FSD boundaries |
+| `pnpm run format` | Prettier (code and listed formats) |
 | `pnpm run deploy` | Deploy `dist` to GitHub Pages |
 
 ## Environment variables
 
-Copy `.env.example` to `.env` and adjust if needed:
+Copy `.env.example` to `.env` and adjust if needed. Values are validated at startup with Valibot in **`src/shared/config/env.ts`**; invalid configuration throws before the app renders.
 
-- `VITE_API_URL` — base API URL
-- `VITE_I18N_*` — i18n settings (default language, storage key, debug)
+- `VITE_API_URL` — base API URL (must be a valid URL)
+- `VITE_I18N_DEBUG` — `true` or `false` — i18n debug logging
+- `VITE_I18N_FALLBACK_LNG` — fallback language code
+- `VITE_I18N_STORAGE_KEY` — key for persisting language in storage
 
 ## Docker
 
@@ -94,8 +112,8 @@ Build uses `build:compress`; static assets are served via NGINX (config in `ngin
 ## Code standards
 
 - Strict typing, no `any`
-- FSD: layer boundaries and import direction
-- ESLint + Steiger (FSD) in CI/local
+- FSD: layer boundaries, import direction, Steiger in CI/local
+- Component props: Valibot schemas + explicit `ComponentNameProps` (see `AGENTS.md` and `.cursor/rules/`)
 - Prefer arrow functions, SOLID and KISS
 - No comments or dead code in prod
 

@@ -1,0 +1,12 @@
+{
+  "home": {
+    "title": {
+      "header": "This is the best React template in the world!",
+      "subheader": "Don't believe it? Try it!"
+    },
+    "seo": {
+      "title": "Home",
+      "description": "This is the best React.js template"
+    }
+  }
+}

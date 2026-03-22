@@ -1,6 +1,4 @@
-export const NAV_LINKS = [
-  { to: "/the", labelKey: "nav.the" },
-  { to: "/best", labelKey: "nav.best" },
-  { to: "/react", labelKey: "nav.react" },
-  { to: "/template", labelKey: "nav.template" },
-];
+import { Theme } from "@/shared/models";
+
+export const THEME = (localStorage.getItem("theme") || Theme.Light) as Theme;
+export const LANGUAGE = localStorage.getItem("lang") || navigator.language || "en";

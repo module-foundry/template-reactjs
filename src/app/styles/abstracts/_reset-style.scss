@@ -1,26 +1,10 @@
 *,
 *::before,
 *::after {
-  margin: 0;
   padding: 0;
-  border: 0;
-  font: inherit;
-  vertical-align: baseline;
-  box-sizing: border-box;
-}
+  margin: 0;
 
-article,
-aside,
-details,
-figcaption,
-figure,
-footer,
-header,
-hgroup,
-menu,
-nav,
-section {
-  display: block;
+  box-sizing: border-box;
 }
 
 body {
@@ -49,29 +33,19 @@ table {
 
 button,
 input {
-  all: unset;
-  box-sizing: border-box;
   display: inline-block;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  font: inherit;
-  line-height: inherit;
-  text-align: inherit;
-  -webkit-appearance: none;
+  all: unset;
   appearance: none;
-}
-
-input[type="text"],
-input[type="password"] {
-  background-color: transparent;
-  border-radius: 0;
-  outline: none;
+  box-sizing: border-box;
 }
 
 button {
   cursor: pointer;
   user-select: none;
+}
+
+input:is([type="text"], [type="password"]) {
+  background: transparent;
+  border-radius: 0;
+  outline: none;
 }

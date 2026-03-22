@@ -16,3 +16,7 @@ Before adding new code, ask the questions in order. The first matching answer de
 6. **Shared** — is the code not business-bound: utils, UI kit, API client, config, i18n? → `shared/`
 
 If none fit — clarify boundaries. Don’t bloat entities; non-reused code can stay on the page. Imports only “down”: app → pages → widgets → features → entities → shared.
+
+**State** (**`model/store`**, **`api/`**, TanStack hooks for domain data): **`entities/`** and **`features/`** **first**; **`shared/model`** when **global** / **cross-cutting** and **not** a better fit for an entity or feature — **not** **`app/`** or **`widgets/`**; **`pages/`** compose without **`model/store`** / **`api/`** — **`slice-model-structure.mdc`** (§ State — which layers may own it).
+
+Slice directory names under **`pages/`**, **`widgets/`**, **`entities/`**, and **`features/`** (when a feature slice exists) are **kebab-case** — see **`frontend.mdc`** (“FSD slice folder name”).

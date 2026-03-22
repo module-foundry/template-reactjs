@@ -1,0 +1,60 @@
+---
+description: Import ordering — styles, npm, utilities, FSD UI, co-located relative, API, assets (adapted for @/ and FSD)
+globs: src/**/*.{ts,tsx}
+alwaysApply: true
+---
+
+# Import order (`src/**/*.ts`, `src/**/*.tsx`)
+
+Organize imports in the following order (**skip sections** that do not apply). Use **one blank line** between **numbered sections**. Where a section has **3a** or multiple logical blocks, use **one blank line** between those sub-blocks as described.
+
+Inside a sub-block, sort **alphabetically** by the **import path** string. Keep **`type`** and value from the **same module** on **one line** when readable.
+
+## 1. Style modules
+
+Side-effect **`import "./\*.scss"`** / **`import "./\*.css"`**, or **`import styles from "./\*.module.scss"`** (or `.module.css`) for this file. **Always first** when present — see **`new-component.mdc`** for **`src/shared/ui`**.
+
+## 2. External packages (`node_modules`)
+
+All third-party imports. **No blank line inside this section.**
+
+1. Every line from **`react`** and **`react-dom`** (any subpath) **first**, sorted alphabetically by specifier.
+2. Immediately after: all other packages — **`@tanstack/*`**, **`react-i18next`**, **`valibot`**, **`clsx`**, **`i18next`**, **`@testing-library/*`**, **`ky`**, etc. — sorted alphabetically by specifier.
+
+## 3. Shared project utilities (aliases)
+
+**Not** UI composition (**`@/app/`**, **`@/entities/`**, **`@/features/`**, **`@/pages/`**, **`@/widgets/`**, **`@/shared/ui/`** — those are **§4**), **not** **`@/shared/api`** (**§6**), **not** assets, **not** co-located **`./`** schema files (**§5**).
+
+**`@/shared/lib`**, **`@/shared/models`**, **`@/shared/config`** — alphabetically among these.
+
+If this section is empty, omit it (no blank line placeholder).
+
+## 4. Components and FSD composition
+
+**`@/app/`** (including **`@/app/router`**, layouts, providers consumed as wiring), **`@/entities/`**, **`@/features/`**, **`@/pages/`**, **`@/shared/ui/`**, **`@/widgets/`** — components, barrels with UI/hooks per **`frontend.mdc`**. Sort **alphabetically** by full path.
+
+**Why before co-located types:** app and slice **`@/`** imports (e.g. **`router`**) stay **above** **`./\*.schema.ts`** and other **§5** relatives so composition is visible before the local prop contract.
+
+## 5. Co-located relative wiring
+
+**`./`** / **`../`** for co-located **`*.schema.ts`**, bootstrap modules next to the file, **`../model/schemas`**, **`../model/constants`**, and similar **non-API** helpers (alphabetically). Same-folder **`./routes`** or other relative composition lives here — **after** **§4** **`@/`** imports.
+
+## 6. API (only if the file imports it)
+
+**`@/shared/api`**, slice **`./requests`**, **`../api/…`**, and imports used **only** for **HTTP** / **`queryFn`** / **`mutationFn`** when not folded into a UI barrel.
+
+**Placement:** **after §5**, **before §7**. If there is no API import in the file, **omit §6** entirely.
+
+## 7. Assets
+
+**`@/shared/assets`**, static media, **`new URL("…", import.meta.url)`**, and similar.
+
+## 8. Fallback
+
+Anything that still does not fit; prefer refactoring. Slice **`index.ts`** re-exports follow **`slice-model-structure.mdc`**, not this document.
+
+## Notes
+
+- **`import type { … }`** uses the same section as a value import from that path.
+- **FSD** direction and barrel cycles: **`frontend.mdc`**, **`api-contracts.mdc`**.
+- Aligns with **`readability-formatting.mdc`**.

@@ -1,0 +1,13 @@
+---
+description: Colocated Jest tests for src/shared/lib implementation modules
+globs: src/shared/lib/**/*.ts
+alwaysApply: false
+---
+
+# Tests for `src/shared/lib`
+
+- **Colocate** tests next to the implementation in the **same folder**, using Jest and the **`<stem>.test.ts`** name (e.g. `uuid/uuid.ts` → `uuid/uuid.test.ts`). Import the unit under test with a **relative** path (e.g. `import { uuid } from "./uuid"`).
+- **When adding or materially changing** logic in `src/shared/lib/`, **add or update** the matching `*.test.ts` in the same commit or follow-up so behavior stays covered.
+- **Exceptions**: the **root barrel** `src/shared/lib/index.ts` does **not** require its own test file if it only re-exports symbols (test the underlying modules). **`*.test.ts`** files are exempt from needing a sibling test.
+
+Run **`pnpm run test`** (or **`pnpm run check`**) after substantive changes.

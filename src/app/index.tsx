@@ -3,21 +3,20 @@ import "./styles/main.scss";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { RouterProvider, QueryClientProvider } from "@/app/providers";
-import { i18nReady } from "@/shared/lib";
+import { I18nProvider, QueryClientProvider, RouterProvider } from "@/app/providers";
 
 const rootElement = document.getElementById("root")!;
 
-i18nReady.finally(() => {
-  if (!rootElement.innerHTML) {
-    const root = createRoot(rootElement);
+if (!rootElement.innerHTML) {
+  const root = createRoot(rootElement);
 
-    root.render(
-      <StrictMode>
-        <QueryClientProvider>
+  root.render(
+    <StrictMode>
+      <QueryClientProvider>
+        <I18nProvider>
           <RouterProvider />
-        </QueryClientProvider>
-      </StrictMode>,
-    );
-  }
-});
+        </I18nProvider>
+      </QueryClientProvider>
+    </StrictMode>,
+  );
+}

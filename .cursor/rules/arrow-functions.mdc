@@ -1,0 +1,13 @@
+---
+description: Prefer arrow functions for defined functions (exports, helpers, components)
+alwaysApply: true
+---
+
+# Arrow functions (default style)
+
+- **Prefer arrow functions** for code you write: **`const name = (…) => { … }`** or **`const name = (…) => expression`**.
+- **Exported helpers and factories**: **`export const foo = …`**, not **`export function foo`**.
+- **React components**: **`const Component: FC<Props> = (…) => …`** or **`const Component = (…) => …`** with **`export default Component`** (or inline **`export default (…) => …`** when the file is only that).
+- **When `function` is OK**: **`function*`** generators; rare cases that need hoisting of a **declaration**; framework docs that mandate a **`function`** form (unusual in this repo).
+
+Aligns with **`core-standards.mdc`**. **`Component.name`** for display fallbacks still works for **`const Named = () => …`** (the variable name becomes the function `name` in engines the project targets).

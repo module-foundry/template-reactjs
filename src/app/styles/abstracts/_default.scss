@@ -1,12 +1,12 @@
 body {
-  overflow-x: hidden;
-  box-sizing: border-box;
   background-color: var(--background) !important;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 #root {
-  box-sizing: border-box;
   background-color: var(--background) !important;
+  box-sizing: border-box;
 }
 
 * {

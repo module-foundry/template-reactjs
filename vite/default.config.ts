@@ -1,9 +1,8 @@
 import { fileURLToPath } from "node:url";
 import { InlineConfig } from "vite";
 
-import react from "@vitejs/plugin-react-swc";
+import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
-import tsPaths from "vite-tsconfig-paths";
 import browserslist from "browserslist";
 import { browserslistToTargets } from "lightningcss";
 import { compression } from "vite-plugin-compression2";
@@ -17,7 +16,6 @@ export default (): InlineConfig => {
   const isAnalyze = process.env.BUILD_ANALYZE === "true";
 
   const plugins = [
-    tsPaths(),
     react(),
     svgr(),
     imagetools({
@@ -49,6 +47,9 @@ export default (): InlineConfig => {
     appType: "spa",
     publicDir: "public",
     plugins,
+    resolve: {
+      tsconfigPaths: true,
+    },
     css: {
       transformer: "lightningcss",
       lightningcss: {

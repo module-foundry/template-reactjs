@@ -1,0 +1,33 @@
+---
+description: Human-readable formatting and line-break rules for maintainable code
+alwaysApply: true
+---
+
+# Readability and line breaks
+
+- **One thought per line**: if a line does multiple conceptual steps, split it.
+- **Semantic empty lines**: use empty lines to separate meaning, not to add visual noise.
+- **No dense blocks**: break long expressions, calls, objects, and arrays into multiline form when scanning gets harder.
+- **Stable grouping**: keep imports and declarations grouped by purpose with one empty line between groups. **Import** group order and sorting: **`import-order.mdc`**.
+- **Avoid staircase nesting**: prefer early returns and small extracted helpers over deep indentation.
+
+## Empty-line and line-break rules
+
+- **Before returns**: separate data preparation and the final `return` when they are distinct blocks.
+- **Between logic phases**: in functions/components, separate setup, derived values, handlers, effects, and output branches.
+- **In tests**: visually separate arrange, act, and assert phases.
+- **After local helpers**: if helpers are declared first, add an empty line before the main flow (`describe`, main logic, or export usage).
+- **Inside compact blocks**: keep closely related statements together without extra empty lines.
+
+## Wrapping guidance
+
+- **Function calls**: place each argument on its own line when calls become long or include objects/callbacks.
+- **Objects and arrays**: use multiline layout once entries stop fitting naturally in one short line.
+- **JSX props**: keep one prop per line for complex props or when there are several props.
+- **Logical chains**: break conditions by operators (`&&`, `||`, `??`) to preserve top-to-bottom readability.
+- **Complex ternaries**: replace long or nested ternaries with explicit branching.
+
+## Quality bar
+
+- **Readable in one pass**: a teammate should understand block intent without re-reading lines.
+- **Prettier is baseline**: auto-formatting is mandatory, but semantic spacing remains the author's responsibility.

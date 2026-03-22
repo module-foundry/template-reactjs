@@ -8,6 +8,7 @@ const config: Config = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
     "\\.(css|sass|scss)$": "<rootDir>/jest.styleMock.cjs",
+    "^i18next$": "<rootDir>/node_modules/i18next/dist/cjs/i18next.js",
   },
 };
 

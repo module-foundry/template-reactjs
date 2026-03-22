@@ -1,15 +1,10 @@
-import { createRootRoute, createRouter } from "@tanstack/react-router";
+import { createRouter } from "@tanstack/react-router";
 
-import { ErrorInterception } from "@/pages/errorInterception";
-import { NotFound } from "@/pages/notFound";
+import { ErrorInterception } from "@/pages/error-interception";
+import { NotFound } from "@/pages/not-found";
 
-import { RootLayout } from "@/app/layouts";
-
+import { rootRoute } from "./root-route";
 import * as routes from "./routes";
-
-export const rootRoute = createRootRoute({
-  component: RootLayout,
-});
 
 export const routeTree = rootRoute.addChildren(Object.values(routes));
 

@@ -1,4 +1,3 @@
-export * from "./user";
+export * from "./env";
 export * from "./application";
 export * from "./i18n";
-export * from "./locales";

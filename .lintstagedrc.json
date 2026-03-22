@@ -1,4 +1,7 @@
 {
-  "src/**/*.{js,jsx,ts,tsx}": ["pnpm run lint"],
-  "src/**/*.{js,jsx,ts,tsx,json,css,scss,md,html}": ["pnpm run format"]
+  "src/**/*.{js,jsx,ts,tsx}": "eslint --max-warnings=0 --fix",
+  "src/**/*.{css,sass,scss}": "stylelint --fix",
+  "{src,vite}/**/*.{js,jsx,ts,tsx,json,css,scss,md,html,mjs}": "prettier --write",
+  "*.{js,ts,mjs,json,md}": "prettier --write",
+  ".cursor/rules/**/*.mdc": "prettier --write --parser markdown"
 }

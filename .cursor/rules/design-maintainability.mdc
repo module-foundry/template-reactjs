@@ -9,3 +9,4 @@ alwaysApply: true
 - **Team maintainability**: code must be understandable to any developer on the team. Clear structure, predictable contracts (API, types), consistent style. Avoid “magic” and non-obvious solutions without good reason.
 - **Feature integration**: design extension points so new features plug in without breaking existing code. Clear slice boundaries (FSD), stable public API of layers, minimal tight coupling between features. Think about how the next feature will be added.
 - **No future surprises**: do not leave hidden dependencies or non-obvious side effects. Changes in one place must not unexpectedly break another.
+- **Coupling and replaceability**: favor explicit contracts and **dependency inversion** (see **`solid-di.mdc`**) so swapping or refactoring a module does not ripple through unrelated code.

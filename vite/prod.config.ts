@@ -33,7 +33,6 @@ export default () => {
       rollupOptions: {
         treeshake: true,
         output: {
-          inlineDynamicImports: false,
           entryFileNames: "js/[name].[hash].js",
           chunkFileNames: "js/[name].[hash].js",
           assetFileNames: (opt) => {
