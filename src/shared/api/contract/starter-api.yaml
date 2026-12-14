@@ -1,0 +1,177 @@
+openapi: 3.1.0
+info:
+  title: Starter session API
+  version: 0.1.0
+  description: Provisional frontend contract. Platform credentials are verified only by the backend. The client accepts up to 32 KiB of decoded JSON per response.
+paths:
+  /api/auth/session:
+    get:
+      operationId: readSession
+      responses:
+        "200": { $ref: "#/components/responses/Session" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/ServerError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /api/auth/exchange:
+    post:
+      operationId: exchange
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ExchangeCredentials" }
+      responses:
+        "200": { $ref: "#/components/responses/Session" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/ServerError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /api/auth/logout:
+    post:
+      operationId: logout
+      responses:
+        "204":
+          description: The backend session ended. No response body.
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/ServerError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+components:
+  schemas:
+    ExchangeCredentials:
+      oneOf:
+        - $ref: "#/components/schemas/TelegramCredentials"
+        - $ref: "#/components/schemas/VkCredentials"
+      discriminator:
+        propertyName: provider
+        mapping:
+          telegram: "#/components/schemas/TelegramCredentials"
+          vk: "#/components/schemas/VkCredentials"
+    TelegramCredentials:
+      type: object
+      additionalProperties: false
+      required: [provider, initData]
+      properties:
+        provider:
+          type: string
+          enum: [telegram]
+        initData:
+          type: string
+          description: Raw Telegram WebApp initData, forwarded intact.
+          minLength: 1
+          maxLength: 8192
+    VkCredentials:
+      type: object
+      additionalProperties: false
+      required: [provider, launchParams]
+      properties:
+        provider:
+          type: string
+          enum: [vk]
+        launchParams:
+          type: string
+          description: Signed VK launch parameters in URL-encoded form.
+          minLength: 1
+          maxLength: 8192
+    Session:
+      type: object
+      required: [user, expiresAt]
+      properties:
+        user:
+          type: object
+          required: [id, displayName]
+          properties:
+            id:
+              type: string
+              minLength: 1
+              maxLength: 128
+            displayName:
+              type: string
+              minLength: 1
+              maxLength: 128
+        expiresAt:
+          type: string
+          format: date-time
+    ErrorCode:
+      type: string
+      pattern: "^[a-z][a-z0-9_]{0,63}$"
+    FieldIssue:
+      type: object
+      required: [path, code]
+      properties:
+        path:
+          type: array
+          minItems: 1
+          maxItems: 8
+          items:
+            anyOf:
+              - type: string
+                pattern: "^[a-zA-Z_][a-zA-Z0-9_-]{0,63}$"
+              - type: integer
+                minimum: 0
+                maximum: 10000
+        code:
+          $ref: "#/components/schemas/ErrorCode"
+    ApiProblem:
+      type: object
+      required: [code]
+      properties:
+        code:
+          $ref: "#/components/schemas/ErrorCode"
+        issues:
+          type: array
+          maxItems: 16
+          items:
+            $ref: "#/components/schemas/FieldIssue"
+  responses:
+    Session:
+      description: Backend-verified session. The backend manages session cookies.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Session" }
+          example:
+            user:
+              id: example-user
+              displayName: Example user
+            expiresAt: "2030-01-02T12:00:00Z"
+    BadRequest:
+      description: The request was invalid.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiProblem" }
+          example: { code: invalid_request }
+    Unauthorized:
+      description: The credential was rejected or there is no current session.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiProblem" }
+          example: { code: session_expired }
+    Forbidden:
+      description: The operation was forbidden.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiProblem" }
+          example: { code: forbidden }
+    RateLimited:
+      description: The rate limit was exceeded.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiProblem" }
+          example: { code: rate_limited }
+    ServerError:
+      description: The backend failed to complete the operation.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiProblem" }
+          example: { code: server_error }
+    Unavailable:
+      description: The backend is temporarily unavailable.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiProblem" }
+          example: { code: unavailable }

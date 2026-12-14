@@ -1,12 +1,8 @@
-import ky from "ky";
-
-import { env } from "@/shared/config";
-
-const headers: Record<string, string> = {};
-
-export const api = ky.create({
-  prefixUrl: env.VITE_API_URL,
-  headers,
-});
-
-export default api;
+export { ApiError, type ApiErrorKind, type ApiIssue } from "./http/api-error";
+export { HTTP_STATUS } from "./http/status";
+export {
+  createAuthApi,
+  type AuthApi,
+  type ExchangeCredentials,
+  type Session,
+} from "./auth/auth-api";

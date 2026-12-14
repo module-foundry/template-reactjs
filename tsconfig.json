@@ -1,30 +1,24 @@
 {
   "compilerOptions": {
-    "baseUrl": "./",
-    "outDir": "./dist",
-    "target": "ESNext",
-    "useDefineForClassFields": true,
-    "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "allowJs": false,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
-    "removeComments": true,
-    "isolatedModules": true,
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "declarationMap": false,
-    "composite": true,
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "module": "ESNext",
-    "moduleResolution": "Node",
-    "allowSyntheticDefaultImports": true,
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "allowArbitraryExtensions": true,
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
-    "types": ["vite/client", "vite-plugin-svgr/client", "node", "jest"],
+    "noEmit": true,
+    "types": ["vite/client", "node"],
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "noUncheckedSideEffectImports": true
   },
-  "include": ["vite.config", "./src/**/*", "src/**/*.json"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src", "vite", "*.ts"]
 }

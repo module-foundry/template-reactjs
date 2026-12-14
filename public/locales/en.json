@@ -1,0 +1,59 @@
+{
+  "app": {
+    "brand": "React Starter",
+    "home": "Home",
+    "language": "Language",
+    "platform": "Platform",
+    "loading": "Starting the app…",
+    "startupError": "The app could not start.",
+    "launchError": "Open the app again from its original platform.",
+    "retry": "Retry",
+    "reload": "Reload",
+    "footer": "React · TypeScript · Feature-Sliced Design",
+    "languageUnavailable": "The selected language is unavailable."
+  },
+  "home": {
+    "title": "Multiplatform starter",
+    "intro": "One React app for Web, Telegram Mini Apps, and VK Mini Apps.",
+    "tree": {
+      "title": "Project structure",
+      "public": "Static files",
+      "src": "Source code",
+      "app": "Startup and routing",
+      "entities": "Domain entities",
+      "pages": "Pages",
+      "shared": "Shared code and styles",
+      "widgets": "UI blocks",
+      "vite": "Build settings"
+    },
+    "platform": {
+      "web": "Web",
+      "telegram": "Telegram",
+      "vk": "VK"
+    },
+    "session": "Session",
+    "guest": "No active session.",
+    "signedIn": "Signed in as {{name}}",
+    "expiry": "Session expires {{date}}.",
+    "loading": "Checking your session…",
+    "paused": "Waiting for a connection.",
+    "stale": "Could not refresh the session. Showing the last known information.",
+    "logout": "Sign out",
+    "signingOut": "Signing out…",
+    "logoutFailed": "Sign-out could not be confirmed. Check the session before trying again.",
+    "checkSession": "Check session"
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "route": "This page could not load.",
+    "unknown": "The session could not be checked.",
+    "unavailable": "Platform sign-in is unavailable.",
+    "unauthorized": "The session could not be verified.",
+    "forbidden": "You do not have access.",
+    "notFoundResource": "The requested item is unavailable.",
+    "rateLimited": "Too many requests. Try again later.",
+    "connection": "Check your connection and try again.",
+    "invalid": "The request contains invalid information.",
+    "credentialField": "The platform launch information is invalid."
+  }
+}

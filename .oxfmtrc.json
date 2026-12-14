@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 90,
+  "proseWrap": "preserve",
+  "ignorePatterns": [
+    "SPEC.md",
+    "**/pnpm-lock.yaml",
+    "src/shared/api/generated/**",
+    "dist/**"
+  ]
+}

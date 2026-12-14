@@ -1,28 +1,49 @@
-import { type FC } from "react";
+import styles from "./home.module.scss";
+
+import { lazy, Suspense, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Section, Seo } from "@/shared/ui";
+import { usePlatform } from "@/shared/platform";
 
-import { type HomeProps } from "@/pages/home";
+import { SessionStatus } from "../session-status/session-status";
 
-const pageKey = "home";
+const ProjectTree = import.meta.env.DEV
+  ? lazy(async () => {
+      const { ProjectTree } = await import("../project-tree/project-tree");
+      return { default: ProjectTree };
+    })
+  : null;
 
-const Home: FC<HomeProps> = ({ children: _children, ...rest }) => {
+export const Home = (): ReactElement => {
   const { t } = useTranslation();
+  const kind = usePlatform((state) => state.kind);
+  const labels = {
+    web: t(($) => $.home.platform.web),
+    telegram: t(($) => $.home.platform.telegram),
+    vk: t(($) => $.home.platform.vk),
+  };
 
-  const title = t(`${pageKey}.title.header`);
-  const text = t(`${pageKey}.title.subheader`);
+  const platform = kind !== "pending" && kind !== "error" ? labels[kind] : null;
+
+  if (ProjectTree) {
+    return (
+      <Suspense fallback={<output>{t(($) => $.app.loading)}</output>}>
+        <ProjectTree platform={platform} />
+      </Suspense>
+    );
+  }
 
   return (
-    <div {...rest}>
-      <Seo pageKey={pageKey} />
-
-      <Section pageKey={pageKey}>
-        <h1>{title}</h1>
-        <p>{text}</p>
-      </Section>
+    <div className={styles.root}>
+      <h1 className={styles.title}>{t(($) => $.home.title)}</h1>
+      <p className={styles.description}>{t(($) => $.home.intro)}</p>
+      {platform && (
+        <dl className={styles.details}>
+          <dt>{t(($) => $.app.platform)}</dt>
+          <dd className={styles.value}>{platform}</dd>
+        </dl>
+      )}
+      <SessionStatus />
     </div>
   );
 };
-
-export default Home;

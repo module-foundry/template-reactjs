@@ -1,34 +1,29 @@
-import { type FC } from "react";
+import { type ReactElement } from "react";
+import { Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Section, Seo } from "@/shared/ui";
-
-import { type ErrorInterceptionProps } from "@/pages/error-interception";
-
-const pageKey = "error-interception";
-
-const ErrorInterception: FC<ErrorInterceptionProps> = ({
-  error: _error,
-  info: _info,
-  reset: _reset,
-  children: _children,
-  ...html
-}) => {
+export const ErrorInterception = ({ reset }: ErrorComponentProps): ReactElement => {
   const { t } = useTranslation();
-
-  const title = t(`${pageKey}.title.header`);
-  const text = t(`${pageKey}.title.subheader`);
+  const router = useRouter();
 
   return (
-    <div {...html}>
-      <Seo pageKey={pageKey} />
-
-      <Section pageKey={pageKey}>
-        <h1>{title}</h1>
-        <p>{text}</p>
-      </Section>
-    </div>
+    <section>
+      <h1>{t(($) => $.errors.route)}</h1>
+      <button
+        type="button"
+        onClick={() => {
+          void router
+            .invalidate()
+            .then(reset)
+            .catch(() => {});
+        }}
+      >
+        {t(($) => $.app.retry)}
+      </button>{" "}
+      <button type="button" onClick={() => window.location.reload()}>
+        {t(($) => $.app.reload)}
+      </button>{" "}
+      <Link to="/">{t(($) => $.app.home)}</Link>
+    </section>
   );
 };
-
-export default ErrorInterception;

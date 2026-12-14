@@ -1,28 +1,14 @@
-import { type FC } from "react";
+import { type ReactElement } from "react";
+import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Section, Seo } from "@/shared/ui";
-
-import { type NotFoundProps } from "@/pages/not-found";
-
-const pageKey = "not-found";
-
-const NotFound: FC<NotFoundProps> = ({ data: _data, children: _children, ...html }) => {
+export const NotFound = (): ReactElement => {
   const { t } = useTranslation();
 
-  const title = t(`${pageKey}.title.header`);
-  const text = t(`${pageKey}.title.subheader`);
-
   return (
-    <div {...html}>
-      <Seo pageKey={pageKey} />
-
-      <Section pageKey={pageKey}>
-        <h1>{title}</h1>
-        <p>{text}</p>
-      </Section>
-    </div>
+    <section>
+      <h1>{t(($) => $.errors.notFound)}</h1>
+      <Link to="/">{t(($) => $.app.home)}</Link>
+    </section>
   );
 };
-
-export default NotFound;

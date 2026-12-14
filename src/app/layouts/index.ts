@@ -1,1 +1,2 @@
-export { default as RootLayout } from "./root-layout/root-layout";
+export { FatalBoundary, StartupFallback } from "./fatal-boundary/fatal-boundary";
+export { RootLayout } from "./root-layout/root-layout";

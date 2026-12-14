@@ -1,7 +1,5 @@
 {
-  "src/**/*.{js,jsx,ts,tsx}": "eslint --max-warnings=0 --fix",
-  "src/**/*.{css,sass,scss}": "stylelint --fix",
-  "{src,vite}/**/*.{js,jsx,ts,tsx,json,css,scss,md,html,mjs}": "prettier --write",
-  "*.{js,ts,mjs,json,md}": "prettier --write",
-  ".cursor/rules/**/*.mdc": "prettier --write --parser markdown"
+  "*.{js,mjs,cjs,ts,tsx}": "oxlint --deny-warnings",
+  "src/**/*.scss": "stylelint",
+  "*.{js,mjs,cjs,ts,tsx,json,yaml,yml,md,scss,html}": "oxfmt --no-error-on-unmatched-pattern"
 }

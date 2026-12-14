@@ -1,0 +1,33 @@
+@use "@/shared/styles" as scss;
+
+.root {
+  max-inline-size: 41rem;
+}
+
+.title {
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  margin-block: 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  color: var(--color-muted);
+  max-inline-size: 54ch;
+}
+
+.details {
+  display: grid;
+  gap: 0.3rem 1rem;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin-block: 2.5rem 1.25rem;
+}
+
+.value {
+  @include scss.text-ellipsis;
+
+  margin: 0;
+  font-weight: 650;
+}

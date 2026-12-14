@@ -1,9 +1,0 @@
----
-description: Formatting when useful (not a mandatory assistant end step)
-alwaysApply: true
----
-
-# Workflow
-
-- **`pnpm run format`** in the project root is useful before commits or when you want Prettier/style consistency on touched files. It is **not** required as a fixed last step of every assistant message.
-- Prefer running format yourself when you batch edits; do not treat “answer structure” or “always format after reply” as project policy.

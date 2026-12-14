@@ -1,0 +1,14 @@
+packages:
+  - .
+strictPeerDependencies: true
+shellEmulator: true
+overrides:
+  "tsconfck@3.1.6>typescript": "-"
+allowBuilds:
+  esbuild: true
+  "@parcel/watcher": false
+minimumReleaseAgeExclude:
+  - "@types/node@26.6.12"
+permissions:
+  "@tanstack/react-router":
+    skills: false

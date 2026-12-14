@@ -1,1 +1,1 @@
-pnpm exec lint-staged && pnpm exec steiger --fail-on-warnings=0 ./src
+pnpm exec lint-staged

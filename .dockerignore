@@ -3,7 +3,6 @@
 .code
 .vscode
 .vs
-.cursor
 .tanstack
 .vite
 .husky
@@ -18,4 +17,9 @@ coverage
 README.md
 LICENSE
 AGENTS.md
+CLAUDE.md
 repository
+SPEC.md
+WORKLOG.md
+REPORT.md
+**/node_modules
