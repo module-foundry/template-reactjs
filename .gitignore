@@ -4,6 +4,10 @@ coverage
 stats.html
 *.log
 
+/SPEC.md
+/REPORT.md
+/WORKLOG.md
+
 .tanstack
 .vite
 .solid

@@ -9,7 +9,7 @@
 At the start of each local Codex chat, load the installed `caveman` skill and apply its standard concise style to chat replies by default. Preserve the user's language, technical details, and any detail they ask for. If the user says `stop caveman` or `normal mode`, use normal prose for the rest of that chat unless they ask to re-enable Caveman.
 <!-- /caveman-default -->
 
-Use this file as the shared source of project instructions. Codex reads it directly. `CLAUDE.md` imports it for Claude Code. Follow these rules when older examples in `SPEC.md` describe superseded layouts, tooling, or mocks.
+Use this file as the shared source of project instructions. Codex reads it directly. `CLAUDE.md` imports it for Claude Code.
 
 Read the nearest public API and reuse existing logic before adding code. Write code, documentation and commit messages in English. Put UI copy in locale catalogs.
 
@@ -109,6 +109,5 @@ Load `shared/styles/global.scss` once from `src/app/index.ts`. Put theme tokens 
 1. Audit the relevant code and requirements. Work through implementation and verification. Continue independent work if a blocker prevents one part.
 2. State the public invariant before changing behavior. Add a focused, co-located `*.test.ts` in Vitest's Node environment and observe the expected failure. Make the smallest fix and rerun the targeted test. Use static checks for changes to documentation, styles or configuration without a behavior change.
 3. Run `pnpm check` for code changes. Use relevant static checks for documentation-only work. Preserve tests, type safety and architecture rules. Update an assertion or contract only when the requirement changes, and explain the change.
-4. Record progress in `WORKLOG.md`. Record actual checks, metrics, decisions and limitations in `REPORT.md` when they affect the deliverable.
 
 See [architecture](docs/architecture.md), [auth](docs/auth.md), [platforms](docs/platforms.md), [API](docs/api.md), [testing](docs/testing.md), [security](docs/security.md), [performance](docs/performance.md), and [UI](docs/ui.md).

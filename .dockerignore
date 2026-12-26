@@ -14,12 +14,7 @@ dist
 node_modules
 coverage
 *.log
-README.md
+/*.md
 LICENSE
-AGENTS.md
-CLAUDE.md
 repository
-SPEC.md
-WORKLOG.md
-REPORT.md
 **/node_modules

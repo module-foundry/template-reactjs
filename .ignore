@@ -1,0 +1,4 @@
+# Keep local project documents searchable with ripgrep.
+!/SPEC.md
+!/REPORT.md
+!/WORKLOG.md
